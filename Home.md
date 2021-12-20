@@ -37,7 +37,7 @@ jobs:
 
 | Input                        | Description                                                                                                                                                         |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `token`                      | GitHub Personal Access Token. Create one [here](https://github.com/settings/tokens)                                                                                 |
+| `token`                      | [Required] GitHub Personal Access Token. Create one [here](https://github.com/settings/tokens)                                                                                 |
 | `slack_webhook`              | Slack Incoming Webhook URL. More info [here](https://slack.com/apps/A0F7XDUAZ-incoming-webhooks)                                                                    |
 | `pager_duty_integration_key` | Pager Duty Service Integration Key. Also known as Routing key. More info [here](https://support.pagerduty.com/docs/services-and-integrations#section-events-api-v2) |
 | `zenduty_api_key`                      | Create a Zenduty API Key by visiting Account Settings > API Keys                                                                                 |
