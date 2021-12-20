@@ -6,6 +6,7 @@ A [GitHub action](https://github.com/features/actions) that sends Dependabot Vul
 
 - Slack
 - PagerDuty
+- Zenduty
 
 ## Usage
 
@@ -26,6 +27,9 @@ jobs:
           token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
           slack_webhook: ${{ secrets.SLACK_WEBHOOK }}
           pager_duty_integration_key: ${{ secrets.PAGER_DUTY_INTEGRATION_KEY }}
+          zenduty_api_key: ${{ secrets.ZENDUTY_API_KEY }}
+          zenduty_service_id: ${{ secrets.ZENDUTY_SERVICE_ID }}
+          zenduty_escalation_policy_id: ${{ secrets.ZENDUTY_ESCALATION_POLICY_ID }}
           count: 10
 ```
 
@@ -36,8 +40,10 @@ jobs:
 | `token`                      | GitHub Personal Access Token. Create one [here](https://github.com/settings/tokens)                                                                                 |
 | `slack_webhook`              | Slack Incoming Webhook URL. More info [here](https://slack.com/apps/A0F7XDUAZ-incoming-webhooks)                                                                    |
 | `pager_duty_integration_key` | Pager Duty Service Integration Key. Also known as Routing key. More info [here](https://support.pagerduty.com/docs/services-and-integrations#section-events-api-v2) |
+| `zenduty_api_key`                      | Create a Zenduty API Key by visiting Account Settings > API Keys                                                                                 |
+| `zenduty_service_id`                      | Zenduty Service ID: https://docs.zenduty.com/docs/services                                                                                 |
+| `zenduty_escalation_policy_id`                      | Zenduty Escalation Policy ID: https://docs.zenduty.com/docs/escalationpolicies                                                                                 |
 | `count`                      | Number of alerts to send. Defaults to `20`                                                                                                                          |
-
 
 ## Attributions
 
