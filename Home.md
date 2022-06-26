@@ -7,6 +7,7 @@ A [GitHub action](https://github.com/features/actions) that sends Dependabot Vul
 - Slack
 - PagerDuty
 - Zenduty
+- Email
 
 ## Usage
 
