@@ -33,6 +33,8 @@ jobs:
           zenduty_escalation_policy_id: ${{ secrets.ZENDUTY_ESCALATION_POLICY_ID }}
           email_from: from@email.com
           email_list: channelOne@email.com,channelTwo@email.com
+          email_subject: My Custom Email Subject # (not required)
+          email_transport_smtp_port: 1003 # (not required, default is 587 for TLS, send 465 for STARTTLS)
           email_transport_smtp_user: smtpUser@email.com
           email_transport_smtp_password: smtpPassword
           count: 10
