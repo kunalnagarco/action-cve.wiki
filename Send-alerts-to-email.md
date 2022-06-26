@@ -8,6 +8,8 @@ There are plans to support multiple transports in the future like [AWS SES](http
 
 For enabling email notifications, please send the email specific action variables found [here](https://github.com/kunalnagarco/action-cve/wiki#usage).
 
+**Note:** Please make sure to add these variables as [Repository Secrets](https://docs.github.com/en/actions/security-guides/encrypted-secrets#creating-encrypted-secrets-for-a-repository) so as to not leak sensitive information in action logs.
+
 ## Email previews
 
 Here are a few screenshots of the email in different clients.
