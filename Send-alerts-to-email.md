@@ -1,4 +1,16 @@
+## Intro
+
+This action uses the [Nodemailer](https://nodemailer.com/about/) package to send emails. For now, only the [SMTP transport](https://nodemailer.com/smtp/) is supported. 
+
+There are plans to support multiple transports in the future like [AWS SES](https://aws.amazon.com/ses/).
+
+## Usage
+
+For enabling email notifications, please send the email specific action variables found [here](https://github.com/kunalnagarco/action-cve/wiki#usage).
+
 ## Email previews
+
+Here are a few screenshots of the email in different clients.
 
 ### Gmail
 
