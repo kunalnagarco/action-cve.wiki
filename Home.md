@@ -30,6 +30,10 @@ jobs:
           zenduty_api_key: ${{ secrets.ZENDUTY_API_KEY }}
           zenduty_service_id: ${{ secrets.ZENDUTY_SERVICE_ID }}
           zenduty_escalation_policy_id: ${{ secrets.ZENDUTY_ESCALATION_POLICY_ID }}
+          email_from: from@email.com
+          email_list: channelOne@email.com,channelTwo@email.com
+          email_transport_smtp_user: smtpUser@email.com
+          email_transport_smtp_password: smtpPassword
           count: 10
 ```
 
