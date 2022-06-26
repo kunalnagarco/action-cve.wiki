@@ -33,8 +33,8 @@ jobs:
           zenduty_escalation_policy_id: ${{ secrets.ZENDUTY_ESCALATION_POLICY_ID }}
           email_from: from@email.com
           email_list: channelOne@email.com,channelTwo@email.com
-          email_subject: My Custom Email Subject # (not required)
-          email_transport_smtp_port: 1003 # (not required, default is 587 for TLS, send 465 for STARTTLS)
+          email_subject: My Custom Email Subject
+          email_transport_smtp_port: 1003
           email_transport_smtp_user: smtpUser@email.com
           email_transport_smtp_password: smtpPassword
           count: 10
@@ -50,7 +50,13 @@ jobs:
 | `zenduty_api_key`                      | Create a Zenduty API Key by visiting Account Settings > API Keys                                                                                 |
 | `zenduty_service_id`                      | Zenduty Service ID: https://docs.zenduty.com/docs/services                                                                                 |
 | `zenduty_escalation_policy_id`                      | Zenduty Escalation Policy ID: https://docs.zenduty.com/docs/escalationpolicies                                                                                 |
-| `count`                      | Number of alerts to send. Defaults to `20`                                                                                                                          |
+| `count`                      | Number of alerts to send. Defaults to `20`                                                                                                                          
+| `email_from`                      | Email from address                                                                                                                          
+| `email_list`                      | Comma-separated list of emails to send the notification to as bcc
+| `email_subject`                      | Custom email subject (not required, default is provided)
+| `email_transport_smtp_port`                      | Custom SMTP port (not required, default is 587 for TLS, send 465 for STARTTLS or any custom port)                                                                                                                          
+| `email_transport_smtp_user`                      | SMTP Username
+| `email_transport_smtp_password`                      | SMTP Password
 
 ## Attributions
 
