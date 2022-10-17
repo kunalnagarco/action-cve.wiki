@@ -58,6 +58,24 @@ jobs:
 | `email_transport_smtp_user`                      | SMTP Username
 | `email_transport_smtp_password`                      | SMTP Password
 
+### Generating a GitHub Personal Access Token in an org
+
+If you're using this action in an org where people are always joining/leaving, you can use a GitHub action to generate the token that requires you to set up a GitHub application. Here's one way to set this up:
+
+```
+- name: Get Token
+  id: get_workflow_token
+  uses: peter-murray/workflow-application-token-action@v1
+  with:
+    application_id: ${{ secrets.YOUR_APP_ID }}
+    application_private_key: ${{ secrets.YOUR_APP_PRIVATE_KEY }}
+
+- uses: kunalnagarco/action-cve@v1.7.13
+  with:
+    token: ${{ steps.get_workflow_token.outputs.token }}
+```
+
+
 ## Attributions
 
 - Bug icon: Made by Freepik from [https://www.flaticon.com/](https://www.flaticon.com/)
