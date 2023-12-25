@@ -31,6 +31,7 @@ jobs:
           zenduty_api_key: ${{ secrets.ZENDUTY_API_KEY }}
           zenduty_service_id: ${{ secrets.ZENDUTY_SERVICE_ID }}
           zenduty_escalation_policy_id: ${{ secrets.ZENDUTY_ESCALATION_POLICY_ID }}
+          microsoft_teams_webhook: ${{ secrets.MICROSOFT_TEAMS_WEBHOOK }}
           email_from: from@email.com
           email_list: channelOne@email.com,channelTwo@email.com
           email_subject: My Custom Email Subject
@@ -48,8 +49,8 @@ jobs:
 | `slack_webhook`              | Slack Incoming Webhook URL. More info [here](https://slack.com/apps/A0F7XDUAZ-incoming-webhooks)                                                                    |
 | `pager_duty_integration_key` | Pager Duty Service Integration Key. Also known as Routing key. More info [here](https://support.pagerduty.com/docs/services-and-integrations#section-events-api-v2) |
 | `zenduty_api_key`                      | Create a Zenduty API Key by visiting Account Settings > API Keys                                                                                 |
-| `zenduty_service_id`                      | Zenduty Service ID: https://docs.zenduty.com/docs/services                                                                                 |
-| `zenduty_escalation_policy_id`                      | Zenduty Escalation Policy ID: https://docs.zenduty.com/docs/escalationpolicies                                                                                 |
+| `zenduty_service_id`                      | Zenduty Service ID. More info [here](https://docs.zenduty.com/docs/services)                                                                                 |
+| `zenduty_escalation_policy_id`                      | Zenduty Escalation Policy ID. More info [here](https://docs.zenduty.com/docs/escalationpolicies)                                                                                 |
 | `count`                      | Number of alerts to send. Defaults to `20`                                                                                                                          
 | `email_from`                      | Email from address                                                                                                                          
 | `email_list`                      | Comma-separated list of emails to send the notification to as bcc
@@ -57,6 +58,7 @@ jobs:
 | `email_transport_smtp_port`                      | Custom SMTP port (not required, default is 587 for TLS, send 465 for STARTTLS or any custom port)                                                                                                                          
 | `email_transport_smtp_user`                      | SMTP Username
 | `email_transport_smtp_password`                      | SMTP Password
+| `microsoft_teams_webhook`                      | Create an [incoming webhook here](https://learn.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook?tabs=dotnet)
 
 ### Generating a GitHub Personal Access Token in an org
 
