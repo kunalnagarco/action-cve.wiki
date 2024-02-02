@@ -5,6 +5,7 @@
 A [GitHub action](https://github.com/features/actions) that sends Dependabot Vulnerability Alerts to multiple sources:
 
 - Slack
+- Microsoft Teams
 - PagerDuty
 - Zenduty
 - Email
