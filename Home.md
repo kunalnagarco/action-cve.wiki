@@ -39,6 +39,7 @@ jobs:
           email_transport_smtp_user: smtpUser@email.com
           email_transport_smtp_password: smtpPassword
           count: 10
+          severity: low,medium
 ```
 
 ## Action Inputs
@@ -52,6 +53,7 @@ jobs:
 | `zenduty_service_id`                      | Zenduty Service ID. More info [here](https://docs.zenduty.com/docs/services)                                                                                 |
 | `zenduty_escalation_policy_id`                      | Zenduty Escalation Policy ID. More info [here](https://docs.zenduty.com/docs/escalationpolicies)                                                                                 |
 | `count`                      | Number of alerts to send. Defaults to `20`                                                                                                                          
+| `severity`                      | Comma separated list of severities. E.g. low,medium (NO SPACES BETWEEN COMMA AND SEVERITY)                                                                                                                          
 | `email_from`                      | Email from address                                                                                                                          
 | `email_list`                      | Comma-separated list of emails to send the notification to as bcc
 | `email_subject`                      | Custom email subject (not required, default is provided)
