@@ -27,6 +27,8 @@ jobs:
       - uses: kunalnagarco/action-cve@vX.X.X
         with:
           token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+          org: ${{ secrets.ORG_NAME }}
+          enterprise: ${{ secrets.ENTERPRISE_NAME }}
           slack_webhook: ${{ secrets.SLACK_WEBHOOK }}
           pager_duty_integration_key: ${{ secrets.PAGER_DUTY_INTEGRATION_KEY }}
           zenduty_api_key: ${{ secrets.ZENDUTY_API_KEY }}
@@ -48,6 +50,8 @@ jobs:
 | Input                        | Description                                                                                                                                                         |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `token`                      | [Required] GitHub Personal Access Token. Create one [here](https://github.com/settings/tokens)                                                                                 |
+| `org`                      | Org name to support Org level alerts: https://docs.github.com/en/rest/dependabot/alerts?apiVersion=2022-11-28#list-dependabot-alerts-for-an-organization|
+| `enterprise`                      | Enterprise name to support Enterprise level alerts: https://docs.github.com/en/rest/dependabot/alerts?apiVersion=2022-11-28#list-dependabot-alerts-for-an-enterprise|
 | `slack_webhook`              | Slack Incoming Webhook URL. More info [here](https://slack.com/apps/A0F7XDUAZ-incoming-webhooks)                                                                    |
 | `pager_duty_integration_key` | Pager Duty Service Integration Key. Also known as Routing key. More info [here](https://support.pagerduty.com/docs/services-and-integrations#section-events-api-v2) |
 | `zenduty_api_key`                      | Create a Zenduty API Key by visiting Account Settings > API Keys                                                                                 |
