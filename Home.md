@@ -31,9 +31,10 @@ jobs:
           enterprise: ${{ secrets.ENTERPRISE_NAME }}
           slack_webhook: ${{ secrets.SLACK_WEBHOOK }}
           pager_duty_integration_key: ${{ secrets.PAGER_DUTY_INTEGRATION_KEY }}
-          zenduty_api_key: ${{ secrets.ZENDUTY_API_KEY }}
-          zenduty_service_id: ${{ secrets.ZENDUTY_SERVICE_ID }}
-          zenduty_escalation_policy_id: ${{ secrets.ZENDUTY_ESCALATION_POLICY_ID }}
+          zenduty_integration_key: ${{ secrets.ZENDUTY_INTEGRATION_KEY }}
+          # zenduty_api_key: ${{ secrets.ZENDUTY_API_KEY }}         # deprecated
+          # zenduty_service_id: ${{ secrets.ZENDUTY_SERVICE_ID }}   # deprecated
+          # zenduty_escalation_policy_id: ${{ secrets.ZENDUTY_ESCALATION_POLICY_ID }} # deprecated
           microsoft_teams_webhook: ${{ secrets.MICROSOFT_TEAMS_WEBHOOK }}
           email_from: from@email.com
           email_list: channelOne@email.com,channelTwo@email.com
@@ -59,9 +60,10 @@ jobs:
 | `enterprise`                      | Enterprise name to support Enterprise level alerts. More info [here](https://docs.github.com/en/rest/dependabot/alerts?apiVersion=2022-11-28#list-dependabot-alerts-for-an-enterprise) |
 | `slack_webhook`              | Slack Incoming Webhook URL. More info [here](https://slack.com/apps/A0F7XDUAZ-incoming-webhooks)                                                                    |
 | `pager_duty_integration_key` | Pager Duty Service Integration Key. Also known as Routing key. More info [here](https://support.pagerduty.com/docs/services-and-integrations#section-events-api-v2) |
-| `zenduty_api_key`                      | Create a Zenduty API Key by visiting Account Settings > API Keys                                                                                 |
-| `zenduty_service_id`                      | Zenduty Service ID. More info [here](https://docs.zenduty.com/docs/services)                                                                                 |
-| `zenduty_escalation_policy_id`                      | Zenduty Escalation Policy ID. More info [here](https://docs.zenduty.com/docs/escalationpolicies)                                                                                 |
+| `zenduty_integration_key`                      | Zenduty Integration Key (preferred). Create a Generic Integration in your Zenduty service. More info on the [Send alerts to Zenduty](https://github.com/kunalnagarco/action-cve/wiki/Send-alerts-to-Zenduty) page |
+| `zenduty_api_key`                      | *(Deprecated)* Zenduty API Key. Use `zenduty_integration_key` instead                                                                                 |
+| `zenduty_service_id`                      | *(Deprecated)* Zenduty Service ID, required with `zenduty_api_key`. More info [here](https://docs.zenduty.com/docs/services)                                                                                 |
+| `zenduty_escalation_policy_id`                      | *(Deprecated)* Zenduty Escalation Policy ID, required with `zenduty_api_key`. More info [here](https://docs.zenduty.com/docs/escalationpolicies)                                                                                 |
 | `count`                      | Number of alerts to send. Defaults to `20`                                                                                                                          
 | `severity`                      | Comma separated list of severities. E.g. low,medium,high,critical (NO SPACES BETWEEN COMMA AND SEVERITY)                                                                                                                          
 | `email_from`                      | Email from address                                                                                                                          
