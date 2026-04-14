@@ -49,6 +49,7 @@ jobs:
           count: 10
           severity: low,medium
           ecosystem: npm,pip
+          ignore: lodash,axios
 ```
 
 ## Action Inputs
@@ -77,6 +78,7 @@ jobs:
 | `email_transport_smtp_user`                      | SMTP Username
 | `email_transport_smtp_password`                      | SMTP Password
 | `ecosystem`                      | Comma-separated list of ecosystems to filter alerts by. E.g. `npm,pip` (NO SPACES BETWEEN COMMA AND ECOSYSTEM)
+| `ignore`                      | Comma-separated list of package names to suppress alerts for. E.g. `lodash,axios` (NO SPACES BETWEEN COMMA AND PACKAGE NAME)
 | `microsoft_teams_webhook`                      | Create an [incoming webhook here](https://learn.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook?tabs=dotnet)
 
 ### Generating a GitHub Personal Access Token in an org
