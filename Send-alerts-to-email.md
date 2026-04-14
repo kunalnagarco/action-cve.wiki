@@ -1,14 +1,55 @@
 ## Intro
 
-This action uses the [Nodemailer](https://nodemailer.com/about/) package to send emails. For now, only the [SMTP transport](https://nodemailer.com/smtp/) is supported. 
+This action uses the [Nodemailer](https://nodemailer.com/about/) package to send emails. Two transports are supported:
 
-There are plans to support multiple transports in the future like [AWS SES](https://aws.amazon.com/ses/).
+- **AWS SES** — recommended for production use
+- **SMTP** — for any SMTP-compatible mail server
+
+SES is used when `email_transport_ses_region`, `email_transport_ses_access_key_id`, and `email_transport_ses_secret_access_key` are all provided. If only SMTP credentials are provided, SMTP is used instead.
 
 ## Usage
 
-For enabling email notifications, please send the email specific action variables found [here](https://github.com/kunalnagarco/action-cve/wiki#usage).
-
 **Note:** Please make sure to add these variables as [Repository Secrets](https://docs.github.com/en/actions/security-guides/encrypted-secrets#creating-encrypted-secrets-for-a-repository) so as to not leak sensitive information in action logs.
+
+### AWS SES Transport
+
+```yaml
+- uses: kunalnagarco/action-cve@vX.X.X
+  with:
+    token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+    email_from: from@email.com
+    email_list: channelOne@email.com,channelTwo@email.com
+    email_transport_ses_region: ${{ secrets.AWS_SES_REGION }}
+    email_transport_ses_access_key_id: ${{ secrets.AWS_SES_ACCESS_KEY_ID }}
+    email_transport_ses_secret_access_key: ${{ secrets.AWS_SES_SECRET_ACCESS_KEY }}
+```
+
+| Input | Description |
+|---|---|
+| `email_transport_ses_region` | AWS SES region e.g. `us-east-1` |
+| `email_transport_ses_access_key_id` | AWS SES Access Key ID |
+| `email_transport_ses_secret_access_key` | AWS SES Secret Access Key |
+
+### SMTP Transport
+
+```yaml
+- uses: kunalnagarco/action-cve@vX.X.X
+  with:
+    token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+    email_from: from@email.com
+    email_list: channelOne@email.com,channelTwo@email.com
+    email_transport_smtp_host: smtp.gmail.com
+    email_transport_smtp_port: 587
+    email_transport_smtp_user: ${{ secrets.SMTP_USER }}
+    email_transport_smtp_password: ${{ secrets.SMTP_PASSWORD }}
+```
+
+| Input | Description | Default |
+|---|---|---|
+| `email_transport_smtp_host` | SMTP host | `smtp.gmail.com` |
+| `email_transport_smtp_port` | SMTP port (`587` for TLS, `465` for STARTTLS) | `587` |
+| `email_transport_smtp_user` | SMTP Username | — |
+| `email_transport_smtp_password` | SMTP Password | — |
 
 ## Email previews
 
@@ -25,4 +66,3 @@ Here are a few screenshots of the email in different clients.
 ### Apple Mail
 
 ![image](https://user-images.githubusercontent.com/2741371/175796040-c2480f61-0734-4c80-ac36-d59d7d4acb3b.png)
-

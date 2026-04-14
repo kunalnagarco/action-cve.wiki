@@ -38,11 +38,16 @@ jobs:
           email_from: from@email.com
           email_list: channelOne@email.com,channelTwo@email.com
           email_subject: My Custom Email Subject
-          email_transport_smtp_port: 1003
+          email_transport_ses_region: ${{ secrets.AWS_SES_REGION }}
+          email_transport_ses_access_key_id: ${{ secrets.AWS_SES_ACCESS_KEY_ID }}
+          email_transport_ses_secret_access_key: ${{ secrets.AWS_SES_SECRET_ACCESS_KEY }}
+          email_transport_smtp_host: smtp.gmail.com
+          email_transport_smtp_port: 587
           email_transport_smtp_user: smtpUser@email.com
           email_transport_smtp_password: smtpPassword
           count: 10
           severity: low,medium
+          ecosystem: npm,pip
 ```
 
 ## Action Inputs
@@ -62,9 +67,14 @@ jobs:
 | `email_from`                      | Email from address                                                                                                                          
 | `email_list`                      | Comma-separated list of emails to send the notification to as bcc
 | `email_subject`                      | Custom email subject (not required, default is provided)
-| `email_transport_smtp_port`                      | Custom SMTP port (not required, default is 587 for TLS, send 465 for STARTTLS or any custom port)                                                                                                                          
+| `email_transport_ses_region`                      | AWS SES region e.g. `us-east-1`. More info on the [Send alerts to email](https://github.com/kunalnagarco/action-cve/wiki/Send-alerts-to-email) page
+| `email_transport_ses_access_key_id`                      | AWS SES Access Key ID
+| `email_transport_ses_secret_access_key`                      | AWS SES Secret Access Key
+| `email_transport_smtp_host`                      | SMTP host (default: `smtp.gmail.com`)
+| `email_transport_smtp_port`                      | SMTP port (default: `587` for TLS, use `465` for STARTTLS)
 | `email_transport_smtp_user`                      | SMTP Username
 | `email_transport_smtp_password`                      | SMTP Password
+| `ecosystem`                      | Comma-separated list of ecosystems to filter alerts by. E.g. `npm,pip` (NO SPACES BETWEEN COMMA AND ECOSYSTEM)
 | `microsoft_teams_webhook`                      | Create an [incoming webhook here](https://learn.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook?tabs=dotnet)
 
 ### Generating a GitHub Personal Access Token in an org
