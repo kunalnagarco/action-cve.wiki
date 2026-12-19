@@ -1,5 +1,16 @@
 Ideally, you'd want to send these alerts to a dedicated Slack channel. Create a [Webhook URL](https://api.slack.com/messaging/webhooks) for the channel and add it to the repository's secrets. You may also use the [Incoming Webhooks Slack app](https://slack.com/apps/A0F7XDUAZ-incoming-webhooks?tab=more_info) that makes it a lot easier.
 
+## Usage
+
+```yaml
+- uses: kunalnagarco/action-cve@vX.X.X
+  with:
+    token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+    slack_webhook: ${{ secrets.SLACK_WEBHOOK }}
+```
+
+Keep `count` at 48 or below. Slack rejects messages with more than 50 blocks, and the heading uses two of them.
+
 ## Screenshot
 
 ![alert-slack](https://user-images.githubusercontent.com/2741371/129468522-c5876071-3d86-4ff1-b6ae-deb42785f714.png)

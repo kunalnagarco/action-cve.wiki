@@ -1,4 +1,17 @@
-Create a [Service Integration](https://support.pagerduty.com/docs/services-and-integrations#section-events-api-v2) in PagerDuty for the GitHub app. This will give you an Integration key that can be used in the action.
+Create a [Service Integration](https://support.pagerduty.com/docs/services-and-integrations#section-events-api-v2) in PagerDuty that uses Events API v2. This will give you an Integration key that can be used in the action.
+
+## Usage
+
+```yaml
+- uses: kunalnagarco/action-cve@vX.X.X
+  with:
+    token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+    pager_duty_integration_key: ${{ secrets.PAGER_DUTY_INTEGRATION_KEY }}
+```
+
+All alerts from a run are sent as one event with severity `info`. Each run triggers a new event, so a frequent schedule can open many incidents.
+
+If PagerDuty rejects the event, the workflow fails with the reason. Before v2.0.1, some rejections were not reported.
 
 ## Screenshot
 

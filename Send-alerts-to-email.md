@@ -47,7 +47,7 @@ SES is used when `email_transport_ses_region`, `email_transport_ses_access_key_i
 | Input | Description | Default |
 |---|---|---|
 | `email_transport_smtp_host` | SMTP host | `smtp.gmail.com` |
-| `email_transport_smtp_port` | SMTP port (`587` for TLS, `465` for STARTTLS) | `587` |
+| `email_transport_smtp_port` | SMTP port (`587` for STARTTLS, `465` for TLS from the start) | `587` |
 | `email_transport_smtp_user` | SMTP Username | — |
 | `email_transport_smtp_password` | SMTP Password | — |
 
