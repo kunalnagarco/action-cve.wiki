@@ -9,7 +9,7 @@ Ideally, you'd want to send these alerts to a dedicated Slack channel. Create a 
     slack_webhook: ${{ secrets.SLACK_WEBHOOK }}
 ```
 
-Keep `count` at 48 or below. Slack rejects messages with more than 50 blocks, and the heading uses two of them.
+Slack limits the size of a message, so longer lists arrive as several messages, headed "part 1 of 3" and so on. This needs v2.0.2 or later; earlier versions send one message, which Slack can reject.
 
 ## Screenshot
 
