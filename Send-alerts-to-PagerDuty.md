@@ -13,6 +13,8 @@ All alerts from a run are sent as one event with severity `info`. Each run trigg
 
 If PagerDuty rejects the event, the workflow fails with the reason. Before v2.0.1, some rejections were not reported.
 
+The event lists each alert's package, repository, severity, versions, summary and advisory link. From v2.0.3 it leaves out the full advisory text, so that it stays under PagerDuty's 512 KB limit up to roughly 900 alerts. Before v2.0.3, the limit was reached at about 85 alerts.
+
 ## Screenshot
 
 (Right click and open image in a new tab)
